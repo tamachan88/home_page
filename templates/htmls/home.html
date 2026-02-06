@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+    {% block title %}
+        津山高専HR管理システムホームページ
+    {% endblock %}
+    {% block contents %}
+        <p>ようこそ！{{username}}さん！<br>現在時刻：{{time}}</p>
+        <table border=1 width=400>
+            <caption>提出された日誌</caption>
+            {% for index,row in reports.iterrows() %}
+            <tr>
+                <td rowspan=2>{{index+1}}</td>
+                <td>日付:</td>
+                <td>{{row['datetime']}}</td>
+                <td>作成者:</td>
+                <td>{{row['author']}}</td>
+            </tr>
+            <tr>
+                <td>感想:</td>
+                <td colspan=3>{{row['content']}}</td>
+            </tr>
+            {% endfor %}
+        </table> 
+    
+    {% endblock %}
